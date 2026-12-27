@@ -207,6 +207,15 @@
     margin:8px 0 0;
   }
   .paper-links{ display:flex; flex-wrap:wrap; gap:8px; }
+  .paper .when .paper-logo{
+    display:flex; align-items:center; justify-content:center;
+    width:38px; height:38px; border-radius:8px;
+    border:1px solid var(--line); background:var(--paper-dim);
+    overflow:hidden; margin:0 0 8px;
+  }
+  .paper .when .paper-logo img{
+    width:100%; height:100%; object-fit:contain; padding:6px; box-sizing:border-box;
+  }
   .paper-link{
     font-family:var(--font-mono);
     font-size:12.5px;
@@ -247,6 +256,10 @@
   @media (max-width:520px){
     .nav-inner{ font-size:11px; gap:6px 12px; }
   }
+
+  /* match homepage typography */
+  .section-label{ font-family:var(--font-mono); font-weight:600; font-size:17px; letter-spacing:0.07em; text-transform:uppercase; }
+  .paper-title{ font-family:var(--font-body); font-weight:600; font-size:16.5px; letter-spacing:0; }
 </style>
 
 <nav>
@@ -254,8 +267,6 @@
     <a href="index.html">Home</a>
     <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
     <a href="research.html" class="current">Research</a>
-    <a href="teaching.html">Teaching</a>
-    <a href="media-commentary.html">Media and Commentary</a>
     <div class="nav-spacer"></div>
     <a href="contact.html">Contact</a>
   </div>
@@ -285,6 +296,16 @@
     <p class="when status">Working paper</p>
     <h3 class="paper-title">Who Is to Blame When AI Agents Fail? Agentic Language and Corporate Responsibility</h3>
     <p class="paper-authors"><span class="me">Natasha Goel</span>, Ziv Epstein, David G. Rand, Gordon Pennycook</p>
+  </article>
+
+  <article class="paper">
+    <div class="when"><span class="paper-logo"><img src="logo-techpolicy.png" alt="Tech Policy Press"></span>2025</div>
+    <h3 class="paper-title">Can ChatGPT Change Your Mind? Perhaps, Studies Show</h3>
+    <p class="paper-venue">Tech Policy Press</p>
+    <p class="paper-authors"><span class="me">Natasha Goel</span></p>
+    <div class="paper-links">
+      <a class="paper-link" href="https://www.techpolicy.press/can-chatgpt-change-your-mind-perhaps-studies-show/" target="_blank" rel="noopener">Read piece &#8599;</a>
+    </div>
   </article>
 </section>
 
@@ -357,15 +378,42 @@
   </article>
 
   <article class="paper">
+    <p class="when status">In works</p>
+    <h3 class="paper-title">The Comparative Correlates and Effects of Anti-intellectualism in Canada and the United States</h3>
+    <p class="paper-in">In <em>The Routledge Handbook of Anti-Intellectualism</em></p>
+    <p class="paper-authors">Eric Merkley and <span class="me">Natasha Goel</span></p>
+  </article>
+</section>
+
+<section class="section published">
+  <p class="section-label">Immigration and Public Opinion</p>
+
+  <article class="paper">
     <p class="when status">Under review</p>
     <h3 class="paper-title">Threat Primes Do Not Reliably Bias Immigration Information Processing</h3>
     <p class="paper-authors"><span class="me">Natasha Goel</span></p>
     <details class="paper-abstract"><summary>Abstract</summary><p>This paper asks whether fear and threat appeals, a staple of campaign messaging, actually bias how people process political information. I test this in the context of immigration, using two pre-registered survey experiments in the United States (N = 1,290) and Canada (N = 1,136), where immigration is politicized very differently. Despite producing real emotional reactions, none of the threat primes, cultural, economic, or partisan, reliably produced the bias the theory predicts. Where effects did emerge, they sometimes moved in opposite directions across the two countries. The paper's larger point is that threat-based messaging does not travel on its own. Its effects depend heavily on the political environment amplifying it, not just the content of the message itself.</p></details>
   </article>
-</section>
 
-<section class="section published">
-  <p class="section-label">Additional Research</p>
+  <article class="paper">
+    <div class="when"><span class="paper-logo"><img src="logo-irpp.png" alt="IRPP"></span>2025</div>
+    <h3 class="paper-title">Who Changed Their Minds? Two Shifts in Canadian Public Opinion on Immigration: 1995&ndash;2005 and 2023&ndash;24</h3>
+    <p class="paper-venue">Institute for Research on Public Policy (IRPP)</p>
+    <p class="paper-authors">Randy Besco and <span class="me">Natasha Goel</span></p>
+    <div class="paper-links">
+      <a class="paper-link" href="https://centre.irpp.org/research-studies/canadian-opinion-immigration/" target="_blank" rel="noopener">Read report &#8599;</a>
+    </div>
+  </article>
+
+  <article class="paper">
+    <div class="when"><span class="paper-logo"><img src="logo-icc.png" alt="Institute for Canadian Citizenship"></span>2025</div>
+    <h3 class="paper-title">Here to Stay: Understanding Immigrant Retention in Canada</h3>
+    <p class="paper-venue">Institute for Canadian Citizenship (ICC)</p>
+    <p class="paper-authors"><span class="me">Natasha Goel</span></p>
+    <div class="paper-links">
+      <a class="paper-link" href="https://forcitizenship.ca/wp-content/uploads/2025/09/Here-to-Stay.pdf" target="_blank" rel="noopener">Read report &#8599;</a>
+    </div>
+  </article>
 
   <article class="paper">
     <p class="when">2023</p>
@@ -375,13 +423,6 @@
     <div class="paper-links">
       <a class="paper-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/cag.12827" target="_blank" rel="noopener">Read paper &#8599;</a>
     </div>
-  </article>
-
-  <article class="paper">
-    <p class="when status">In works</p>
-    <h3 class="paper-title">The Comparative Correlates and Effects of Anti-intellectualism in Canada and the United States</h3>
-    <p class="paper-in">In <em>The Routledge Handbook of Anti-Intellectualism</em></p>
-    <p class="paper-authors">Eric Merkley and <span class="me">Natasha Goel</span></p>
   </article>
 </section>
 
