@@ -136,64 +136,75 @@
   .section{
     max-width:var(--container);
     margin:0 auto;
-    padding:8px var(--gutter);
+    padding:0 var(--gutter);
   }
   .section-label{
-    font-family:var(--font-display);
-    font-weight:600;
+    font-family:'Times New Roman', Times, serif;
+    font-weight:400;
     font-size:22px;
-    letter-spacing:-0.005em;
     color:var(--ink);
-    padding:40px 0 4px;
+    padding:44px 0 6px;
     margin:0;
   }
   .section:first-of-type .section-label{ padding-top:16px; }
 
   /* PAPER ENTRY */
   .paper{
-    display:grid;
-    grid-template-columns:96px 1fr;
-    column-gap:24px;
-    padding:22px 0;
+    position:relative;
+    padding:12px 0;
     border-top:1px solid var(--line);
   }
-  .paper > *{ grid-column:2; }
+  .paper:last-child{ padding-bottom:4px; }
   .paper .when{
-    grid-column:1;
-    grid-row:1 / span 6;
+    float:right;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin:2px 0 0 16px;
     font-family:var(--font-mono);
-    font-size:12px;
+    font-size:11.5px;
     letter-spacing:0.02em;
+    text-align:right;
     color:var(--ink-soft);
-    margin:4px 0 0;
   }
   .paper .when.status{ color:var(--accent); }
   .paper-title{
-    font-family:var(--font-display);
-    font-weight:600;
-    font-size:clamp(18px,2vw,20px);
+    font-family:var(--font-body);
+    font-weight:500;
+    font-size:15.5px;
     line-height:1.35;
-    margin:0 0 4px;
+    margin:0 0 3px;
     max-width:58ch;
   }
-  .paper-venue, .paper-in{
-    font-style:italic;
-    font-size:14.5px;
+  .paper-venue, .paper-in, .paper-authors{
+    display:inline;
+    font-size:13.5px;
     color:var(--ink-soft);
-    margin:0 0 4px;
+    margin:0;
   }
+  .paper-venue, .paper-in{ font-style:italic; }
+  .paper-venue::after, .paper-in::after{ content:" \00B7 "; font-style:normal; }
   .paper-in em{ font-style:normal; }
-  .paper-authors{
-    font-size:14.5px;
-    color:var(--ink-soft);
-    margin:0 0 10px;
-  }
   .paper-authors .me{ color:var(--ink); font-weight:600; }
-  .paper-abstract{ margin:0 0 10px; max-width:62ch; }
+
+  /* Logo for reports and public writing */
+  .paper:has(> .paper-logo.side){ padding-left:48px; }
+  .paper > .paper-logo.side{
+    position:absolute; left:0; top:13px;
+    width:34px; height:34px; border-radius:8px;
+    border:1px solid var(--line); background:var(--paper-dim);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .paper > .paper-logo.side img{
+    width:100%; height:100%; object-fit:contain; padding:5px; box-sizing:border-box;
+  }
+
+  /* Abstract toggle */
+  .paper-abstract{ margin:4px 0 0; max-width:62ch; }
   .paper-abstract summary{
     cursor:pointer;
     font-family:var(--font-mono);
-    font-size:12.5px;
+    font-size:11.5px;
     color:var(--accent);
     list-style:none;
     display:inline-block;
@@ -206,37 +217,24 @@
     line-height:1.65;
     margin:8px 0 0;
   }
-  .paper-links{ display:flex; flex-wrap:wrap; gap:8px; }
-  .paper .when .paper-logo{
-    display:flex; align-items:center; justify-content:center;
-    width:38px; height:38px; border-radius:8px;
-    border:1px solid var(--line); background:var(--paper-dim);
-    overflow:hidden; margin:0 0 8px;
-  }
-  .paper .when .paper-logo img{
-    width:100%; height:100%; object-fit:contain; padding:6px; box-sizing:border-box;
-  }
+
+  /* Link buttons */
+  .paper-links{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 0; }
   .paper-link{
     font-family:var(--font-mono);
-    font-size:12.5px;
-    padding:7px 13px;
-    border-radius:8px;
-    border:1px solid #E3A23F;
+    font-size:11px;
+    padding:2px 8px;
+    border-radius:6px;
+    border:1px solid var(--line);
     color:var(--ink);
     text-decoration:none;
     transition:background .15s, color .15s, border-color .15s;
     white-space:nowrap;
   }
   .paper-link:hover{
-    background:#E3A23F;
-    border-color:#E3A23F;
-    color:#16150F;
-  }
-
-  @media (max-width:560px){
-    .paper{ grid-template-columns:1fr; }
-    .paper .when{ grid-column:1; grid-row:auto; margin:0 0 6px; }
-    .paper > *{ grid-column:1; }
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
   }
 
   .section-end{ height:1px; }
@@ -256,35 +254,6 @@
   @media (max-width:520px){
     .nav-inner{ font-size:11px; gap:6px 12px; }
   }
-
-  /* match homepage typography */
-  .section-label{ font-family:var(--font-mono); font-weight:400; font-size:16px; letter-spacing:0.07em; text-transform:uppercase; }
-  .paper-title{ font-family:var(--font-body); font-weight:600; font-size:16.5px; letter-spacing:0; }
-
-  /* compact layout */
-  .section{ padding-bottom:8px; }
-  .paper{ display:block; padding:12px 0; }
-  .paper .when{ float:right; margin:2px 0 0 16px; font-size:11.5px; text-align:right; display:flex; align-items:center; gap:6px; }
-  .paper .when .paper-logo{ width:20px; height:20px; border-radius:4px; margin:0; }
-  .paper .when .paper-logo img{ padding:2px; }
-  .paper-title{ font-size:15.5px; line-height:1.35; margin:0 0 3px; }
-  .paper-venue, .paper-in, .paper-authors{ display:inline; font-size:13.5px; margin:0; }
-  .paper-venue::after, .paper-in::after{ content:" \00B7 "; font-style:normal; }
-  .paper-links{ display:flex; gap:6px; margin:6px 0 0; }
-  .paper-link{ padding:2px 8px; font-size:11px; border-radius:6px; }
-  .paper-abstract{ margin:4px 0 0; }
-  .section-label{ padding:26px 0 4px; }
-  .section{ padding-top:0; padding-bottom:0; }
-  .paper:last-child{ padding-bottom:4px; }
-  .paper-abstract summary{ font-size:11.5px; }
-  .paper-link{ border-color:var(--line); }
-  .paper-link:hover{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
-  .paper{ position:relative; }
-  .paper > .paper-logo.side{ position:absolute; left:0; top:13px; width:34px; height:34px; border-radius:8px; border:1px solid var(--line); background:var(--paper-dim); display:flex; align-items:center; justify-content:center; overflow:hidden; }
-  .paper > .paper-logo.side img{ width:100%; height:100%; object-fit:contain; padding:5px; box-sizing:border-box; }
-  .paper:has(> .paper-logo.side){ padding-left:48px; }
-  .section-label{ font-family:'Times New Roman', Times, serif; font-weight:400; font-size:22px; letter-spacing:0; text-transform:none; padding:44px 0 6px; }
-  .paper-title{ font-weight:500; }
 </style>
 
 <nav>
