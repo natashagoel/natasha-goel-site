@@ -260,6 +260,30 @@
   /* match homepage typography */
   .section-label{ font-family:var(--font-mono); font-weight:400; font-size:16px; letter-spacing:0.07em; text-transform:uppercase; }
   .paper-title{ font-family:var(--font-body); font-weight:600; font-size:16.5px; letter-spacing:0; }
+
+  /* compact layout */
+  .section{ padding-bottom:8px; }
+  .paper{ display:block; padding:12px 0; }
+  .paper .when{ float:right; margin:2px 0 0 16px; font-size:11.5px; text-align:right; display:flex; align-items:center; gap:6px; }
+  .paper .when .paper-logo{ width:20px; height:20px; border-radius:4px; margin:0; }
+  .paper .when .paper-logo img{ padding:2px; }
+  .paper-title{ font-size:15.5px; line-height:1.35; margin:0 0 3px; }
+  .paper-venue, .paper-in, .paper-authors{ display:inline; font-size:13.5px; margin:0; }
+  .paper-venue::after, .paper-in::after{ content:" \00B7 "; font-style:normal; }
+  .paper-links{ display:flex; gap:6px; margin:6px 0 0; }
+  .paper-link{ padding:2px 8px; font-size:11px; border-radius:6px; }
+  .paper-abstract{ margin:4px 0 0; }
+  .section-label{ padding:26px 0 4px; }
+  .section{ padding-top:0; padding-bottom:0; }
+  .paper:last-child{ padding-bottom:4px; }
+  .paper-abstract summary{ font-size:11.5px; }
+  .paper-link{ border-color:var(--line); }
+  .paper-link:hover{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+  .paper{ position:relative; }
+  .paper > .paper-logo.side{ position:absolute; left:0; top:13px; width:34px; height:34px; border-radius:8px; border:1px solid var(--line); background:var(--paper-dim); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .paper > .paper-logo.side img{ width:100%; height:100%; object-fit:contain; padding:5px; box-sizing:border-box; }
+  .paper:has(> .paper-logo.side){ padding-left:48px; }
+  .section-label{ font-family:'Times New Roman', Times, serif; font-weight:400; font-size:22px; letter-spacing:0; text-transform:none; padding:44px 0 6px; }
 </style>
 
 <nav>
@@ -293,19 +317,20 @@
   </article>
 
   <article class="paper">
-    <p class="when status">Working paper</p>
-    <h3 class="paper-title">Who Is to Blame When AI Agents Fail? Agentic Language and Corporate Responsibility</h3>
-    <p class="paper-authors"><span class="me">Natasha Goel</span>, Ziv Epstein, David G. Rand, Gordon Pennycook</p>
-  </article>
-
-  <article class="paper">
-    <div class="when"><span class="paper-logo"><img src="logo-techpolicy.png" alt="Tech Policy Press"></span>2025</div>
+    <span class="paper-logo side"><img src="logo-techpolicy.png" alt="Tech Policy Press"></span>
+    <div class="when">2025</div>
     <h3 class="paper-title">Can ChatGPT Change Your Mind? Perhaps, Studies Show</h3>
     <p class="paper-venue">Tech Policy Press</p>
     <p class="paper-authors"><span class="me">Natasha Goel</span></p>
     <div class="paper-links">
       <a class="paper-link" href="https://www.techpolicy.press/can-chatgpt-change-your-mind-perhaps-studies-show/" target="_blank" rel="noopener">Read piece &#8599;</a>
     </div>
+  </article>
+
+  <article class="paper">
+    <p class="when status">Working paper</p>
+    <h3 class="paper-title">Who Is to Blame When AI Agents Fail? Agentic Language and Corporate Responsibility</h3>
+    <p class="paper-authors"><span class="me">Natasha Goel</span>, Ziv Epstein, David G. Rand, Gordon Pennycook</p>
   </article>
 </section>
 
@@ -372,7 +397,6 @@
   <article class="paper">
     <p class="when status">R&amp;R</p>
     <h3 class="paper-title">The Relationship Between Polarization Misperceptions and Partisan Hostility Is Reciprocal</h3>
-    <p class="paper-venue">Political Psychology</p>
     <p class="paper-authors">Eric Merkley and <span class="me">Natasha Goel</span></p>
     <details class="paper-abstract"><summary>Abstract</summary><p>Uses longitudinal data and experiments in Canada to evaluate the causal relationship between misperceiving polarization and partisan hostility.</p></details>
   </article>
@@ -389,6 +413,16 @@
   <p class="section-label">Immigration and Public Opinion</p>
 
   <article class="paper">
+    <p class="when">2023</p>
+    <h3 class="paper-title">Residential Segregation and Inequality: Considering Barriers to Choice in Toronto</h3>
+    <p class="paper-venue">The Canadian Geographer 67(3): 380&ndash;393</p>
+    <p class="paper-authors"><span class="me">Natasha Goel</span></p>
+    <div class="paper-links">
+      <a class="paper-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/cag.12827" target="_blank" rel="noopener">Read paper &#8599;</a>
+    </div>
+  </article>
+
+  <article class="paper">
     <p class="when status">Under review</p>
     <h3 class="paper-title">Threat Primes Do Not Reliably Bias Immigration Information Processing</h3>
     <p class="paper-authors"><span class="me">Natasha Goel</span></p>
@@ -396,7 +430,8 @@
   </article>
 
   <article class="paper">
-    <div class="when"><span class="paper-logo"><img src="logo-irpp.png" alt="IRPP"></span>2025</div>
+    <span class="paper-logo side"><img src="logo-irpp.png" alt="IRPP"></span>
+    <div class="when">2025</div>
     <h3 class="paper-title">Who Changed Their Minds? Two Shifts in Canadian Public Opinion on Immigration: 1995&ndash;2005 and 2023&ndash;24</h3>
     <p class="paper-venue">Institute for Research on Public Policy (IRPP)</p>
     <p class="paper-authors">Randy Besco and <span class="me">Natasha Goel</span></p>
@@ -406,22 +441,13 @@
   </article>
 
   <article class="paper">
-    <div class="when"><span class="paper-logo"><img src="logo-icc.png" alt="Institute for Canadian Citizenship"></span>2025</div>
+    <span class="paper-logo side"><img src="logo-icc.png" alt="Institute for Canadian Citizenship"></span>
+    <div class="when">2025</div>
     <h3 class="paper-title">Here to Stay: Understanding Immigrant Retention in Canada</h3>
     <p class="paper-venue">Institute for Canadian Citizenship (ICC)</p>
     <p class="paper-authors"><span class="me">Natasha Goel</span></p>
     <div class="paper-links">
       <a class="paper-link" href="https://forcitizenship.ca/wp-content/uploads/2025/09/Here-to-Stay.pdf" target="_blank" rel="noopener">Read report &#8599;</a>
-    </div>
-  </article>
-
-  <article class="paper">
-    <p class="when">2023</p>
-    <h3 class="paper-title">Residential Segregation and Inequality: Considering Barriers to Choice in Toronto</h3>
-    <p class="paper-venue">The Canadian Geographer 67(3): 380&ndash;393</p>
-    <p class="paper-authors"><span class="me">Natasha Goel</span></p>
-    <div class="paper-links">
-      <a class="paper-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1111/cag.12827" target="_blank" rel="noopener">Read paper &#8599;</a>
     </div>
   </article>
 </section>
